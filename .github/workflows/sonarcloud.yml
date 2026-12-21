@@ -70,7 +70,7 @@ jobs:
 
       - name: SonarQube Scan (Pull Request)
         if: steps.meta.outputs.is_pr == 'true'
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
@@ -82,6 +82,6 @@ jobs:
 
       - name: SonarQube Scan (Main Branch)
         if: steps.meta.outputs.is_pr == 'false'
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
